@@ -55,16 +55,16 @@ while True:
                 x, y = int(lm.x * w), int(lm.y * h)
                 cv2.circle(frame, (x, y), 10, (255, 0, 255), cv2.FILLED)
                 cv2.putText(frame, str(tip_id), (x - 5, y - 15), 
-                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 0), 2)
+                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 245, 0), 5)
             
             wrist = hand_landmarks.landmark[0]
             wrist_x, wrist_y = int(wrist.x * w), int(wrist.y * h)
             cv2.putText(frame, f"{hand_label} Hand", (wrist_x - 40, wrist_y + 30),
                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
     
-    status_color = (0, 255, 0) if gesture in ["Open", "Closed Fist"] else (0, 165, 255)
+    status_color = (0, 255, 0) if gesture in ["Open", "Closed Fist"] else (0, 0, 255)
     cv2.putText(frame, f"Gesture: {gesture}", (10, 30),
-               cv2.FONT_HERSHEY_SIMPLEX, 1, status_color, 2)
+               cv2.FONT_HERSHEY_SIMPLEX, 4, status_color, 5)
  
     cv2.imshow("Hand Gesture Detection", frame)
     if cv2.waitKey(1) & 0xFF == ord('q'):
